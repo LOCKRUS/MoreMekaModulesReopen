@@ -6,6 +6,7 @@ import moremekasuitmodules.common.item.interfaces.IShieldProvider;
 import moremekasuitmodules.common.registries.MekaSuitMoreModules;
 import moremekasuitmodules.common.registries.MoreMekaSuitModulesDataComponents;
 import moremekasuitmodules.common.util.MoreMekaSuitModulesUtils;
+import moremekasuitmodules.common.util.ProportionalEnergyAllocator;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -23,6 +24,16 @@ import java.util.List;
 
 //护盾处理事件
 public class ShieldProviderHandler {
+
+    private static final long LAST_STAND_ENERGY_COST = 10_000_000L;
+
+    /**
+     * Delay between shield activations. This is intentionally separate from
+     * LivingEntity#invulnerableTime: the latter is vanilla damage immunity and
+     * can be changed by other damage sources or handlers.
+     */
+    private static final int SHIELD_RECHARGE_DELAY_TICKS = 20;
+    private static final String SHIELD_RECHARGE_DELAY_TAG = "moremekasuitmodules_shield_recharge_delay";
 
     //先计算护盾能否承受，在计算盔甲
     @SubscribeEvent(priority = EventPriority.HIGH)
@@ -49,7 +60,7 @@ public class ShieldProviderHandler {
         event.setCanceled(true);
 
 
-        if ((float) player.invulnerableTime > 20 - 4) {
+        if (getShieldRechargeDelay(player) > 0) {
             return;
         }
         double newEntropy = Math.min(summery.entropy + 1 + (hitAmount / 20), 100F);
@@ -77,6 +88,7 @@ public class ShieldProviderHandler {
         }
 
         if (remainingPoints > 0) {
+            setShieldRechargeDelay(player, SHIELD_RECHARGE_DELAY_TICKS);
             player.invulnerableTime = 20;
             //如果护盾无法完全移除，则重新设置伤害
         } else if (hitAmount - totalAbsorbed > 0) {
@@ -108,21 +120,23 @@ public class ShieldProviderHandler {
         }
 
         long[] charge = new long[summery.armorStacks.size()];
-        long totalCharge = 0;
         for (int i = 0; i < summery.armorStacks.size(); i++) {
             if (!summery.armorStacks.get(i).isEmpty() && summery.armorStacks.get(i).getItem() instanceof IShieldProvider provider) {
                 charge[i] = provider.getEnergyStored(summery.armorStacks.get(i));
-                totalCharge += charge[i];
             }
         }
+        long totalCharge = ProportionalEnergyAllocator.saturatedTotal(charge);
 
-        if (totalCharge < MoreModulesConfig.config.lastStandEnergyRequirement.get() || !getShieldState(player)) {
+        if (totalCharge <= 0 || totalCharge < MoreModulesConfig.config.lastStandEnergyRequirement.get() || !getShieldState(player)) {
             return;
         }
 
+        long[] energyToConsume = ProportionalEnergyAllocator.allocate(charge, LAST_STAND_ENERGY_COST);
         for (int i = 0; i < summery.armorStacks.size(); i++) {
             if (!summery.armorStacks.get(i).isEmpty() && summery.armorStacks.get(i).getItem() instanceof IShieldProvider provider) {
-                provider.modifyEnergy(summery.armorStacks.get(i), ((charge[i] / totalCharge) * 10000000), player);
+                if (energyToConsume[i] > 0) {
+                    provider.modifyEnergy(summery.armorStacks.get(i), energyToConsume[i], player);
+                }
             }
         }
 
@@ -134,7 +148,11 @@ public class ShieldProviderHandler {
     @SubscribeEvent
     public void onPlayerTick(PlayerTickEvent.Pre event) {
         Player player = event.getEntity();
-        if (player.level().isClientSide() || !hasEnabledShieldModule(player)) {
+        if (player.level().isClientSide()) {
+            return;
+        }
+        tickShieldRechargeDelay(player);
+        if (!hasEnabledShieldModule(player)) {
             return;
         }
         ArmorSummery summery = new ArmorSummery().getSummery(player);
@@ -168,6 +186,16 @@ public class ShieldProviderHandler {
             summery.entropy = 0;
         }
 
+        // All current shield providers use the same per-point config rate. Distribute
+        // the aggregate debit with the integer-safe allocator to preserve small shares.
+        long requestedEnergy = 0;
+        for (ItemStack stack : summery.armorStacks) {
+            if (!stack.isEmpty() && stack.getItem() instanceof IShieldProvider provider) {
+                requestedEnergy = (long) (totalPointsToAdd * provider.getEnergyPerProtectionPoint());
+                break;
+            }
+        }
+        long[] energyToConsume = ProportionalEnergyAllocator.allocate(summery.energyAllocation, requestedEnergy);
 
         for (int i = 0; i < summery.armorStacks.size(); i++) {
             ItemStack stack = summery.armorStacks.get(i);
@@ -178,8 +206,9 @@ public class ShieldProviderHandler {
                 continue;
             }
             double maxForPiece = provider.getProtectionPoints(stack);
-            int energyAmount = provider.getEnergyPerProtectionPoint();
-            provider.modifyEnergy(stack, ((summery.energyAllocation[i] / summery.totalEnergyStored) * (long) (totalPointsToAdd * energyAmount)), player);
+            if (energyToConsume[i] > 0) {
+                provider.modifyEnergy(stack, energyToConsume[i], player);
+            }
             double pointsForPiece = (summery.pointsDown[i] / Math.max(1, summery.maxProtectionPoints - summery.protectionPoints)) * totalPointsToAdd;
             summery.allocation[i] += pointsForPiece;
             if (summery.allocation[i] > maxForPiece || maxForPiece - summery.allocation[i] < 0.1F) {
@@ -187,10 +216,25 @@ public class ShieldProviderHandler {
             }
             stack.set(MoreMekaSuitModulesDataComponents.PROTECTION_POINTS, summery.allocation[i]);
             //  ItemDataUtils.setDouble(stack, "ProtectionPoints", summery.allocation[i]);
-            if (player.invulnerableTime <= 0) {//TODO Increase this delay (Store the delay in forge entity nbt)
+            if (getShieldRechargeDelay(player) <= 0) {
                 stack.set(MoreMekaSuitModulesDataComponents.SHIELD_ENTROPY, summery.entropy);
                 //         ItemDataUtils.setDouble(stack, "ShieldEntropy", summery.entropy);
             }
+        }
+    }
+
+    private static int getShieldRechargeDelay(Player player) {
+        return player.getPersistentData().getInt(SHIELD_RECHARGE_DELAY_TAG);
+    }
+
+    private static void setShieldRechargeDelay(Player player, int delay) {
+        player.getPersistentData().putInt(SHIELD_RECHARGE_DELAY_TAG, Math.max(0, delay));
+    }
+
+    private static void tickShieldRechargeDelay(Player player) {
+        int delay = getShieldRechargeDelay(player);
+        if (delay > 0) {
+            setShieldRechargeDelay(player, delay - 1);
         }
     }
 

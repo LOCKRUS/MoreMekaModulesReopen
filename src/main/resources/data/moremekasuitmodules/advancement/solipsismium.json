@@ -1,0 +1,37 @@
+{
+  "parent": "mekanism:nucleosynthesizer",
+  "criteria": {
+    "obtain_solipsism": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "moremekasuitmodules:solipsismium_296"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "moremekasuitmodules:solipsismium_296",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.moremekasuitmodules.solipsismium.title"
+    },
+    "description": {
+      "translate": "advancements.moremekasuitmodules.solipsismium.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "obtain_solipsism"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -5,6 +5,7 @@
   "mixins": [
     "mekanism.ComponentBackedContainerAccessor",
     "mekanism.MixinComponentBackedEnergyContainer",
+    "mekanism.MixinItemEnergized",
     "mekanism.MixinItemMekaSuitArmor",
     "mekanism.MixinItemMekaTool",
     "mekanism.MixinTileEntityModificationStation",
@@ -12,6 +13,7 @@
     "minecraft.MixinItemUseAnimation",
     "minecraft.MixinItemAntimatterStrike",
     "minecraft.MixinDamageSource",
+    "minecraft.MixinServerPlayer",
     "minecraft.MixinLevel",
     "minecraft.MixinMob",
     "minecraft.MixinEntity"

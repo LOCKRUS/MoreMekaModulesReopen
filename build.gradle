@@ -119,6 +119,8 @@ configurations {
 }
 
 dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -142,7 +144,9 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
     implementation "mekanism:Mekanism:1.21.1-10.7.14.79"
     implementation "mekanism:Mekanism:1.21.1-10.7.14.79:generators"
-    implementation "curse.maven:jei-238222:6829086"
+    // JEI is an optional integration: compile against it, and include it only in local dev runs.
+    compileOnly "curse.maven:jei-238222:6829086"
+    localRuntime "curse.maven:jei-238222:6829086"
     implementation "curse.maven:jade-324717:6853386"
     implementation "curse.maven:immersive-engineering-231951:6733669"
     implementation "curse.maven:draconic-evolution-223565:6835420"
@@ -160,6 +164,10 @@ dependencies {
     implementation "curse.maven:ftb-library-forge-404465:6874538"
     implementation "curse.maven:configured-457570:5873783"
     implementation "curse.maven:crafttweaker-239197:6434161"
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

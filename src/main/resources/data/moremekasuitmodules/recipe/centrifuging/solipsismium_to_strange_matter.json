@@ -1,0 +1,11 @@
+{
+  "type": "mekanism:centrifuging",
+  "input": {
+    "amount": 10,
+    "chemical": "moremekasuitmodules:solipsismium"
+  },
+  "output": {
+    "amount": 1,
+    "id": "moremekasuitmodules:strange_matter"
+  }
+}

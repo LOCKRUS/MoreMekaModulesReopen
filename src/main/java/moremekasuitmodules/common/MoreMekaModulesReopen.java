@@ -10,10 +10,13 @@ import moremekasuitmodules.common.registries.MekaSuitMoreModules;
 import moremekasuitmodules.common.registries.MekaSuitMoreModulesCreativeTabs;
 import moremekasuitmodules.common.registries.MekaSuitMoreModulesItem;
 import moremekasuitmodules.common.registries.MoreMekaSuitModulesEntities;
+import moremekasuitmodules.common.registries.MoreMekaSuitModulesBlockEntities;
 import moremekasuitmodules.common.registries.MoreMekaSuitModulesDataComponents;
 import moremekasuitmodules.common.registries.MoreMekaSuitModulesChemicals;
 import moremekasuitmodules.common.registries.MoreMekaSuitModulesSounds;
 import moremekasuitmodules.common.registries.MoreMekaSuitModulesBlocks;
+import moremekasuitmodules.common.registries.MoreMekaSuitModulesEffects;
+import moremekasuitmodules.common.registries.MoreMekaSuitModulesParticles;
 import moremekasuitmodules.common.content.gear.mekanism.mekatool.MekaToolBlasterHandler;
 import moremekasuitmodules.common.content.gear.mekanism.mekatool.MekaToolFlamethrowerHandler;
 import moremekasuitmodules.common.content.gear.mekanism.mekatool.MekaToolLavaHandler;
@@ -53,11 +56,14 @@ public class MoreMekaModulesReopen implements IModModule {
         modEventBus.addListener(MekaToolLavaHandler::register);
         modEventBus.addListener(MoreModulesConfig::onConfigLoad);
         modEventBus.addListener(this::imcQueue);
+        modEventBus.addListener(MoreMekaSuitModulesBlockEntities::registerCapabilities);
         MoreMekaSuitModulesDataComponents.DATA_COMPONENTS.register(modEventBus);
         MekaSuitMoreModulesItem.ITEMS.register(modEventBus);
         MoreMekaSuitModulesChemicals.CHEMICALS.register(modEventBus);
         MoreMekaSuitModulesSounds.SOUND_EVENTS.register(modEventBus);
         MoreMekaSuitModulesBlocks.BLOCKS.register(modEventBus);
+        MoreMekaSuitModulesBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        MoreMekaSuitModulesEffects.MOB_EFFECTS.register(modEventBus);
         MekaSuitMoreModules.MODULES.register(modEventBus);
         if (hooks.DraconicEvolutionLoaded.isLoaded()) {
 
@@ -74,6 +80,7 @@ public class MoreMekaModulesReopen implements IModModule {
         }
         MekaSuitMoreModulesCreativeTabs.CREATIVE_TABS.register(modEventBus);
         MoreMekaSuitModulesEntities.ENTITY_TYPES.register(modEventBus);
+        MoreMekaSuitModulesParticles.PARTICLE_TYPES.register(modEventBus);
     }
 
     public static ResourceLocation rl(String path) {
@@ -93,7 +100,8 @@ public class MoreMekaModulesReopen implements IModModule {
 
     private void imcQueue(InterModEnqueueEvent event) {
         MekanismIMC.addModulesToAll(
-                MekaSuitMoreModules.INFINITE_ENERGY_SUPPLY_UNIT
+                MekaSuitMoreModules.INFINITE_ENERGY_SUPPLY_UNIT,
+                MekaSuitMoreModules.CAPACITY_AMPLIFICATION_UNIT
         );
         //meka套全部
         MekanismIMC.addMekaSuitModules(
@@ -102,8 +110,7 @@ public class MoreMekaModulesReopen implements IModModule {
                 MekaSuitMoreModules.COUNTERATTACK_UNIT,
                 MekaSuitMoreModules.ENERGY_SHIELD_UNIT,
                 MekaSuitMoreModules.POWER_ENHANCEMENT_UNIT,
-                MekaSuitMoreModules.HP_BOOTS_UNIT,
-                MekaSuitMoreModules.CAPACITY_AMPLIFICATION_UNIT
+                MekaSuitMoreModules.HP_BOOTS_UNIT
         );
         MekanismIMC.addMekaSuitBootsModules(
                 MekaSuitMoreModules.WALL_CLING_UNIT,
@@ -124,15 +131,15 @@ public class MoreMekaModulesReopen implements IModModule {
                 MekaSuitMoreModules.INFINITE_CHEMICAL_AND_FLUID_SUPPLY_UNIT,
                 MekaSuitMoreModules.HIGH_SPEED_COOLING_UNIT,
                 MekaSuitMoreModules.QUANTUM_RECONSTRUCTION_UNIT,
-                MekaSuitMoreModules.HYPER_ARMOR_UNIT);
+                MekaSuitMoreModules.HYPER_ARMOR_UNIT,
+                MekaSuitMoreModules.KINETIC_STABILIZATION_UNIT);
         MekanismIMC.addMekaToolModules(
                 MekaSuitMoreModules.LOOTING_AMPLIFICATION_UNIT,
                 MekaSuitMoreModules.MEKA_TOOL_PERFORMANCE_AMPLIFICATION_UNIT,
                 MekaSuitMoreModules.MEKA_TOOL_BLASTER_UNIT,
                 MekaSuitMoreModules.MEKA_TOOL_ANTIMATTER_STRIKE_UNIT,
                 MekaSuitMoreModules.MEKA_TOOL_LAVA_TANK_UNIT,
-                MekaSuitMoreModules.MEKA_TOOL_FLAMETHROWER_UNIT,
-                MekaSuitMoreModules.CAPACITY_AMPLIFICATION_UNIT);
+                MekaSuitMoreModules.MEKA_TOOL_FLAMETHROWER_UNIT);
         //meka护腿
 
         //meka靴子
@@ -147,6 +154,10 @@ public class MoreMekaModulesReopen implements IModModule {
         NeoForge.EVENT_BUS.register(new CounterattackHandler());
         NeoForge.EVENT_BUS.register(new ImpactWaveHandler());
         NeoForge.EVENT_BUS.register(new HyperArmorHandler());
+        NeoForge.EVENT_BUS.register(new StrangletExposureHandler());
+        NeoForge.EVENT_BUS.register(new StrangletBiomeHandler());
+        NeoForge.EVENT_BUS.register(new RadiationChamberInteractionHandler());
+        NeoForge.EVENT_BUS.register(new RadiationChamberStructureHandler());
     }
 
     @Override

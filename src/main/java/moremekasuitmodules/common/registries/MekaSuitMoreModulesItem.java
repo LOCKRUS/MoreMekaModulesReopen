@@ -37,6 +37,8 @@ public class MekaSuitMoreModulesItem {
     public static final ItemRegistryObject<ItemModule> MODULE_HYPER_ARMOR = ITEMS.registerModule(MekaSuitMoreModules.HYPER_ARMOR_UNIT, Rarity.EPIC);
     // Capacity Amplification Unit
     public static final ItemRegistryObject<ItemModule> MODULE_CAPACITY_AMPLIFICATION = ITEMS.registerModule(MekaSuitMoreModules.CAPACITY_AMPLIFICATION_UNIT, Rarity.EPIC);
+    // Chest-only kinetic stabilization module.
+    public static final ItemRegistryObject<ItemModule> MODULE_KINETIC_STABILIZATION = ITEMS.registerModule(MekaSuitMoreModules.KINETIC_STABILIZATION_UNIT, Rarity.RARE);
     //能量护盾单元 龙研 （给meka套提供能量护盾）[最大10个](需要mixin)[因为DR3的盾无法实现，所以是按照DR2的盾来实现]
     public static final ItemRegistryObject<ItemModule> MODULE_ENERGY_SHIELD = ITEMS.registerModule(MekaSuitMoreModules.ENERGY_SHIELD_UNIT, Rarity.RARE);
     //能量护盾控制器单元 龙研 （给meka套提供能量护盾）
@@ -74,14 +76,26 @@ public class MekaSuitMoreModulesItem {
             "stardust", properties -> new StardustItem(properties.rarity(Rarity.RARE)));
     // Star Thermite, crafted from Stardust, iron dust, tin dust and osmium dust.
     public static final ItemRegistryObject<Item> STAR_THERMITE = ITEMS.register("star_thermite", Rarity.RARE);
-    // Solipsismium-296 powder; its recipe will be added later.
+    // Solipsismium-296 powder.
     public static final ItemRegistryObject<Item> SOLIPSISMIUM_296 = ITEMS.register("solipsismium_296", Rarity.EPIC);
     // Otherworldly Alloy, created by infusing Atomic Alloy with Solipsismium.
     public static final ItemRegistryObject<Item> ALLOY_OTHERWORLDLY = ITEMS.register("alloy_otherworldly", Rarity.EPIC);
     // Hyperbolic chip, an enhanced ultimate control circuit.
     public static final ItemRegistryObject<Item> HYPERBOLIC_CONTROL_CIRCUIT = ITEMS.register("hyperbolic_control_circuit", Rarity.EPIC);
+    // Encased purified obsidian ingot, the input material for the Strappel alloy.
+    public static final ItemRegistryObject<Item> ENCASED_PURIFIED_OBSIDIAN_INGOT = ITEMS.register(
+            "encased_purified_obsidian_ingot", Rarity.COMMON);
+    // Encased Strappel ingot, produced in the Chemical Dissolution Chamber.
+    public static final ItemRegistryObject<Item> ENCASED_STRAPPEL_INGOT = ITEMS.register(
+            "encased_strappel_ingot", Rarity.EPIC);
     public static final ItemRegistryObject<Item> BURNT_GRASS = ITEMS.registerItem(
             "burnt_grass", properties -> new BlockItem(MoreMekaSuitModulesBlocks.BURNT_GRASS.get(), properties));
     public static final ItemRegistryObject<Item> CHARRED_WOOD = ITEMS.registerItem(
             "charred_wood", properties -> new BlockItem(MoreMekaSuitModulesBlocks.CHARRED_WOOD.get(), properties));
+    public static final ItemRegistryObject<Item> STRANGLET = ITEMS.registerItem(
+            "stranglet", properties -> new BlockItem(MoreMekaSuitModulesBlocks.STRANGLET.get(), properties.rarity(Rarity.EPIC)));
+    public static final ItemRegistryObject<Item> RADIATION_CHAMBER = ITEMS.registerItem(
+            "radiation_chamber", properties -> new BlockItem(MoreMekaSuitModulesBlocks.RADIATION_CHAMBER.get(), properties.rarity(Rarity.EPIC)));
+    public static final ItemRegistryObject<Item> REACTION_BLOCK = ITEMS.registerItem(
+            "reaction_block", properties -> new BlockItem(MoreMekaSuitModulesBlocks.REACTION_BLOCK.get(), properties.rarity(Rarity.RARE)));
 }
