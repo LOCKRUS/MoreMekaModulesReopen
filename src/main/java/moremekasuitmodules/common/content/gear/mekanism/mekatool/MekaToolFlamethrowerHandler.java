@@ -70,11 +70,6 @@ public final class MekaToolFlamethrowerHandler {
             player.releaseUsingItem();
             return;
         }
-        EntityFlame flame = EntityFlame.create(player.level(), player, InteractionHand.MAIN_HAND,
-                module.getCustomInstance().flameMode().mekanismMode());
-        if (flame == null) {
-            return;
-        }
         IFluidHandlerItem lavaTank = MekaToolLavaHandler.create(stack);
         IChemicalHandler hydrogenTank = getHydrogenTank(player);
         if (!player.getAbilities().instabuild && (lavaTank == null || hydrogenTank == null)) {
@@ -83,6 +78,11 @@ public final class MekaToolFlamethrowerHandler {
         if (!player.getAbilities().instabuild) {
             lavaTank.drain(mode.lavaPerFlame(), IFluidHandler.FluidAction.EXECUTE);
             hydrogenTank.extractChemical(MekanismChemicals.HYDROGEN.asStack(mode.hydrogenPerFlame()), Action.EXECUTE);
+        }
+        EntityFlame flame = EntityFlame.create(player.level(), player, InteractionHand.MAIN_HAND,
+                mode.mekanismMode());
+        if (flame == null) {
+            return;
         }
         player.level().addFreshEntity(flame);
     }

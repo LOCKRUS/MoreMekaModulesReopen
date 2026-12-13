@@ -48,10 +48,10 @@ public class CommonPlayerTickHandler {
         if (event.getEntity() instanceof Player player) {
             ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
             if (head.getItem() instanceof IModuleContainerItem item) {
-                boolean isInfiniteModule = item.hasModule(head, MekaSuitMoreModules.INFINITE_INTERCEPTION_AND_RESCUE_SYSTEM_UNIT);
+                boolean isInfiniteModule = item.isModuleEnabled(head, MekaSuitMoreModules.INFINITE_INTERCEPTION_AND_RESCUE_SYSTEM_UNIT);
                 if (item.isModuleEnabled(head, MekaSuitMoreModules.EMERGENCY_RESCUE_UNIT) || item.isModuleEnabled(head, MekaSuitMoreModules.ADVANCED_INTERCEPTION_SYSTEM_UNIT) || isInfiniteModule) {
                     event.setCanceled(true);
-                    if (!item.hasModule(head, MekaSuitMoreModules.ADVANCED_INTERCEPTION_SYSTEM_UNIT)) {
+                    if (!item.isModuleEnabled(head, MekaSuitMoreModules.ADVANCED_INTERCEPTION_SYSTEM_UNIT)) {
                         ModuleContainer container = ModuleHelper.get().getModuleContainer(head);
                         if (container != null) {
                             container.removeModule(player.registryAccess(), head, MekaSuitMoreModules.EMERGENCY_RESCUE_UNIT, 1);
@@ -76,10 +76,10 @@ public class CommonPlayerTickHandler {
             }
             ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
             if (head.getItem() instanceof IModuleContainerItem item) {
-                boolean isInfiniteModule = item.hasModule(head, MekaSuitMoreModules.INFINITE_INTERCEPTION_AND_RESCUE_SYSTEM_UNIT);
+                boolean isInfiniteModule = item.isModuleEnabled(head, MekaSuitMoreModules.INFINITE_INTERCEPTION_AND_RESCUE_SYSTEM_UNIT);
                 if (!player.isAlive() || player.isDeadOrDying()) {
                     if (item.isModuleEnabled(head, MekaSuitMoreModules.EMERGENCY_RESCUE_UNIT) || item.isModuleEnabled(head, MekaSuitMoreModules.ADVANCED_INTERCEPTION_SYSTEM_UNIT) || isInfiniteModule) {
-                        if (!item.hasModule(head, MekaSuitMoreModules.ADVANCED_INTERCEPTION_SYSTEM_UNIT)) {
+                        if (!item.isModuleEnabled(head, MekaSuitMoreModules.ADVANCED_INTERCEPTION_SYSTEM_UNIT)) {
                             ModuleContainer container = ModuleHelper.get().getModuleContainer(head);
                             if (container != null) {
                                 container.removeModule(player.registryAccess(), head, MekaSuitMoreModules.EMERGENCY_RESCUE_UNIT, 1);
@@ -288,7 +288,7 @@ public class CommonPlayerTickHandler {
         if (entity instanceof LivingEntity base) {
             ItemStack head = base.getItemBySlot(EquipmentSlot.HEAD);
             if (head.getItem() instanceof IModuleContainerItem item) {
-                return item.hasModule(head, MekaSuitMoreModules.INFINITE_INTERCEPTION_AND_RESCUE_SYSTEM_UNIT);
+                return item.isModuleEnabled(head, MekaSuitMoreModules.INFINITE_INTERCEPTION_AND_RESCUE_SYSTEM_UNIT);
             }
         }
         return false;

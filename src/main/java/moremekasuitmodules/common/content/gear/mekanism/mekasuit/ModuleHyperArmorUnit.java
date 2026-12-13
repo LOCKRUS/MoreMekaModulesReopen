@@ -13,11 +13,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 @ParametersAreNotNullByDefault
-public record ModuleHyperArmorUnit(boolean solidHitbox) implements ICustomModule<ModuleHyperArmorUnit> {
-    public static final ResourceLocation SOLID_HITBOX = MoreMekaModulesReopen.rl("hyper_armor_solid_hitbox");
+public record ModuleHyperArmorUnit(boolean breakBlocksOnCollision) implements ICustomModule<ModuleHyperArmorUnit> {
+    public static final ResourceLocation BREAK_BLOCKS_ON_COLLISION = MoreMekaModulesReopen.rl("hyper_armor_break_blocks_on_collision");
 
     public ModuleHyperArmorUnit(IModule<ModuleHyperArmorUnit> module) {
-        this(module.<Boolean>getConfigOrThrow(SOLID_HITBOX).get());
+        this(module.<Boolean>getConfigOrThrow(BREAK_BLOCKS_ON_COLLISION).get());
     }
 
     @Override

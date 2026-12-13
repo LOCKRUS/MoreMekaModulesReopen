@@ -56,13 +56,12 @@ public class ShieldProviderHandler {
         if (summery == null || summery.protectionPoints <= 0 || !getShieldState(player)) {
             return;
         }
-        //取消本次伤害，并开始计算护盾
-        event.setCanceled(true);
-
-
         if (getShieldRechargeDelay(player) > 0) {
             return;
         }
+        // Cancel only after the shield is ready to process this hit. A recharge
+        // delay must not turn into a temporary invulnerability window.
+        event.setCanceled(true);
         double newEntropy = Math.min(summery.entropy + 1 + (hitAmount / 20), 100F);
 
 
@@ -110,12 +109,6 @@ public class ShieldProviderHandler {
         ArmorSummery summery = new ArmorSummery().getSummery(player);
 
         if (summery == null) {
-            return;
-        }
-
-        if (summery.protectionPoints > 500 && getShieldState(player)) {
-            event.setCanceled(true);
-            event.getEntity().setHealth(10);
             return;
         }
 

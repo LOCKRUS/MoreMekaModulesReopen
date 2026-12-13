@@ -70,7 +70,7 @@ public class MekaSuitMoreModulesItem {
     //MekaTool液体储罐扩展单元
     public static final ItemRegistryObject<ItemModule> MODULE_MEKA_TOOL_LAVA_TANK = ITEMS.registerModule(MekaSuitMoreModules.MEKA_TOOL_LAVA_TANK_UNIT, Rarity.UNCOMMON);
     //MekaTool огнемётный модуль
-    public static final ItemRegistryObject<ItemModule> MODULE_MEKA_TOOL_FLAMETHROWER = ITEMS.registerModule(MekaSuitMoreModules.MEKA_TOOL_FLAMETHROWER_UNIT, Rarity.EPIC);
+    public static final ItemRegistryObject<ItemModule> MODULE_MEKA_TOOL_FLAMETHROWER = ITEMS.registerModule(MekaSuitMoreModules.MEKA_TOOL_FLAMETHROWER_UNIT, Rarity.RARE);
     // Stardust, produced by enriching a Nether Star.
     public static final ItemRegistryObject<StardustItem> STARDUST = ITEMS.registerItem(
             "stardust", properties -> new StardustItem(properties.rarity(Rarity.RARE)));

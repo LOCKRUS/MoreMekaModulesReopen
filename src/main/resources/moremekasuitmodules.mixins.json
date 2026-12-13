@@ -15,8 +15,7 @@
     "minecraft.MixinDamageSource",
     "minecraft.MixinServerPlayer",
     "minecraft.MixinLevel",
-    "minecraft.MixinMob",
-    "minecraft.MixinEntity"
+    "minecraft.MixinMob"
   ],
   "injectors": {
     "defaultRequire": 1

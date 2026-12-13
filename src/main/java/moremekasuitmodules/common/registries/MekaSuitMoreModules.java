@@ -75,7 +75,7 @@ public class MekaSuitMoreModules {
     public static final ModuleRegistryObject<ModuleHyperArmorUnit> HYPER_ARMOR_UNIT = MODULES.register(
             "hyper_armor_unit", ModuleHyperArmorUnit::new, () -> MekaSuitMoreModulesItem.MODULE_HYPER_ARMOR,
             builder -> builder.maxStackSize(1).disabledByDefault().handlesModeChange()
-                    .addConfig(ModuleBooleanConfig.create(ModuleHyperArmorUnit.SOLID_HITBOX, true)));
+                    .addConfig(ModuleBooleanConfig.create(ModuleHyperArmorUnit.BREAK_BLOCKS_ON_COLLISION, true)));
     // Multiplies the energy capacity of the MekaSuit or MekaTool containing it by ten.
     public static final ModuleRegistryObject<?> CAPACITY_AMPLIFICATION_UNIT = MODULES.registerMarker(
             "capacity_amplification_unit", () -> MekaSuitMoreModulesItem.MODULE_CAPACITY_AMPLIFICATION,

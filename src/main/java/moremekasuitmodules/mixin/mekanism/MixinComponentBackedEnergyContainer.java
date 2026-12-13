@@ -14,8 +14,11 @@ public abstract class MixinComponentBackedEnergyContainer {
     @ModifyReturnValue(method = "getMaxEnergy", at = @At("RETURN"))
     private long moreMekaSuitModules$amplifyCapacity(long original) {
         ComponentBackedContainerAccessor accessor = (ComponentBackedContainerAccessor) (Object) this;
-        return IModuleHelper.INSTANCE.getIfEnabled(accessor.moreMekaSuitModules$getAttachedTo(), MekaSuitMoreModules.CAPACITY_AMPLIFICATION_UNIT) == null
-                ? original
-                : Math.multiplyExact(original, 10L);
+        if (IModuleHelper.INSTANCE.getIfEnabled(accessor.moreMekaSuitModules$getAttachedTo(), MekaSuitMoreModules.CAPACITY_AMPLIFICATION_UNIT) == null) {
+            return original;
+        }
+        // Do not let a large or modded base capacity crash the server while
+        // calculating the advertised tenfold capacity.
+        return original > Long.MAX_VALUE / 10L ? Long.MAX_VALUE : original * 10L;
     }
 }

@@ -49,7 +49,8 @@ public final class HyperArmorHandler {
         }
         IModule<ModuleHyperArmorUnit> module = IModuleHelper.INSTANCE.getIfEnabled(chest, MekaSuitMoreModules.HYPER_ARMOR_UNIT);
         Vec3 motion = PREVIOUS_MOTION.getOrDefault(player.getUUID(), Vec3.ZERO);
-        if (module == null || motion.lengthSqr() < MIN_SPEED_SQUARED) {
+        if (module == null || !module.getCustomInstance().breakBlocksOnCollision()
+                || motion.lengthSqr() < MIN_SPEED_SQUARED) {
             return;
         }
         int cooldown = COOLDOWN.getOrDefault(player.getUUID(), 0);
