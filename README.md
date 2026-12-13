@@ -10,7 +10,7 @@ This repository was based on https://github.com/sddsd2332/MekanismMoreMekaSuitMo
 
 **Release: 1.6.6** targets Minecraft 1.21.1 and NeoForge 21.1.200. See the [release page](https://github.com/LOCKRUS/MoreMekaModulesReopen/releases/tag/1.6.5) and [changelog](CHANGELOG.md).
 
-The latest stable release remains **1.6.4**.
+The latest stable release remains **1.6.6**.
 
 Curseforge
 https://www.curseforge.com/minecraft/mc-mods/moremekaunitsreopen
