@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.6.7-fix1
+
+### Fixed
+
+- Restored backward compatibility for Hyper Armor ItemStacks saved before 1.6.7. The renamed `hyper_armor_solid_hitbox` configuration is now accepted as the legacy source for the current `hyper_armor_break_blocks_on_collision` setting, so existing player inventories no longer fail during entity NBT loading.
+- Kept malformed Hyper Armor configuration data from preventing a player from entering a world; the registered default is used when neither configuration key is present.
+
+### Compatibility and validation
+
+- The old configuration key is read only as a compatibility fallback; newly created modules continue to use `hyper_armor_break_blocks_on_collision`.
+- Antimatter Strike and its orb implementation were not modified.
+- `./gradlew clean build` and `./gradlew test` completed successfully. The build reports only the two pre-existing deprecation warnings for Mekanism's `ChemicalBuilder.gaseous()` calls.
+
 ## 1.6.6
 
 ### Updated
