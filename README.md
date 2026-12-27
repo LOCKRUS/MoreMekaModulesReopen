@@ -8,9 +8,9 @@ This repository was based on https://github.com/sddsd2332/MekanismMoreMekaSuitMo
 
 ## Current release status
 
-**Release: 1.6.7-fix1** targets Minecraft 1.21.1 and NeoForge 21.1.200. See the [release page](https://github.com/LOCKRUS/MoreMekaModulesReopen/releases/tag/1.6.7-fix1) and [changelog](CHANGELOG.md).
+**Local development version: 1.6.8** targets Minecraft 1.21.1 and NeoForge 21.1.200. It carries the Hyper Armor compatibility fix from 1.6.7-fix1. See the [changelog](CHANGELOG.md).
 
-The latest stable release is **1.6.7-fix1**.
+The latest published stable release remains **1.6.7-fix1** until 1.6.8 is separately reviewed and released.
 
 Curseforge
 https://www.curseforge.com/minecraft/mc-mods/moremekaunitsreopen

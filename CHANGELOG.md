@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.6.8
+
+### Fixed
+
+- Carries forward the Hyper Armor player-data compatibility fix from 1.6.7-fix1. Hyper Armor ItemStacks saved before 1.6.7 continue to accept the legacy `hyper_armor_solid_hitbox` configuration key, while newly created modules use `hyper_armor_break_blocks_on_collision`.
+- Malformed Hyper Armor configuration data no longer prevents a player from entering a world; the registered default is used when neither configuration key is present.
+
+### Compatibility and scope
+
+- This local version is based on the stable 1.6.7-fix1 state.
+- The experimental stepped conical antimatter crater was discarded and is not included.
+- Antimatter Strike and `AntimatterExplosiveOrbEntity` were intentionally left unchanged.
+- No GitHub branch or release was created for this version.
+
 ## 1.6.7-fix1
 
 ### Fixed
