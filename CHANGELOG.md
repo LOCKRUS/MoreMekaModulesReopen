@@ -14,7 +14,7 @@
 
 - `./gradlew clean test build` passes locally on Minecraft 1.21.1, NeoForge 21.1.200 and Java 21.
 - Antimatter Strike and its orb implementation remain unchanged.
-- This fix remains local and has not been committed or published to GitHub.
+- This fix is validated locally and published to GitHub as release `1.6.8-fix1`.
 
 ## 1.6.8
 
