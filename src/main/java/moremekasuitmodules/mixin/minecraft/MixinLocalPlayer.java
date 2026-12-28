@@ -2,9 +2,11 @@ package moremekasuitmodules.mixin.minecraft;
 
 import com.mojang.authlib.GameProfile;
 import mekanism.common.content.gear.IModuleContainerItem;
+import mekanism.api.gear.IModuleHelper;
 import moremekasuitmodules.common.registries.MekaSuitMoreModules;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -12,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -22,6 +25,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @OnlyIn(Dist.CLIENT)
 public abstract class MixinLocalPlayer extends AbstractClientPlayer {
 
+    @Shadow
+    private Input input;
+
     public MixinLocalPlayer(ClientLevel clientLevel, GameProfile gameProfile) {
         super(clientLevel, gameProfile);
     }
@@ -29,6 +35,35 @@ public abstract class MixinLocalPlayer extends AbstractClientPlayer {
     @Inject(method = "moveTowardsClosestSpace", at = @At(value = "HEAD"), cancellable = true)
     public void isPhaseThroughBlocks(double x, double z, CallbackInfo ci) {
         if (isModule((LocalPlayer)(Object)this)){
+            ci.cancel();
+        }
+    }
+
+    @Inject(
+            method = "aiStep",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/player/Input;tick(ZF)V",
+                    shift = At.Shift.AFTER
+            )
+    )
+    private void moreMekaModules$freezeCitadelInput(CallbackInfo ci) {
+        LocalPlayer player = (LocalPlayer) (Object) this;
+        if (isCitadelActive(player)) {
+            input.leftImpulse = 0;
+            input.forwardImpulse = 0;
+            input.up = false;
+            input.down = false;
+            input.left = false;
+            input.right = false;
+            input.jumping = false;
+            input.shiftKeyDown = false;
+        }
+    }
+
+    @Inject(method = "sendOpenInventory", at = @At("HEAD"), cancellable = true)
+    private void moreMekaModules$blockCitadelInventory(CallbackInfo ci) {
+        if (isCitadelActive((LocalPlayer) (Object) this)) {
             ci.cancel();
         }
     }
@@ -47,5 +82,12 @@ public abstract class MixinLocalPlayer extends AbstractClientPlayer {
             }
         }
         return false;
+    }
+
+    @Unique
+    private boolean isCitadelActive(Player player) {
+        ItemStack stack = player.getItemBySlot(EquipmentSlot.CHEST);
+        return stack.getItem() instanceof IModuleContainerItem
+                && IModuleHelper.INSTANCE.getIfEnabled(stack, MekaSuitMoreModules.PROJECT_CITADEL_UNIT) != null;
     }
 }

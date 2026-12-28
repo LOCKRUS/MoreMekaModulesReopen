@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NKN",
+    "AHA",
+    "NRN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "K": {
+      "item": "mekanism:module_charge_distribution_unit"
+    },
+    "A": {
+      "item": "moremekasuitmodules:alloy_otherworldly"
+    },
+    "H": {
+      "item": "moremekasuitmodules:module_hyper_armor_unit"
+    },
+    "R": {
+      "item": "moremekasuitmodules:module_health_regeneration_unit"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "moremekasuitmodules:module_project_citadel_unit"
+  }
+}

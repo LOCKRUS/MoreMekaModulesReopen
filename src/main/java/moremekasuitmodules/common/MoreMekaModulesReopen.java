@@ -24,8 +24,10 @@ import moremekasuitmodules.common.AntimatterStrikeActivationHandler;
 import moremekasuitmodules.common.content.gear.mekanism.mekasuit.CounterattackHandler;
 import moremekasuitmodules.common.content.gear.mekanism.mekasuit.ImpactWaveHandler;
 import moremekasuitmodules.common.content.gear.mekanism.mekasuit.HyperArmorHandler;
+import moremekasuitmodules.common.content.gear.mekanism.mekasuit.ProjectCitadelHandler;
 import moremekasuitmodules.common.network.AntimatterShockwavePayload;
 import moremekasuitmodules.common.network.AntimatterShotPayload;
+import moremekasuitmodules.common.network.ProjectCitadelTogglePayload;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -96,6 +98,10 @@ public class MoreMekaModulesReopen implements IModModule {
                 AntimatterShotPayload.TYPE,
                 AntimatterShotPayload.STREAM_CODEC,
                 AntimatterShotPayload::handle);
+        event.registrar("1").playToServer(
+                ProjectCitadelTogglePayload.TYPE,
+                ProjectCitadelTogglePayload.STREAM_CODEC,
+                ProjectCitadelTogglePayload::handle);
     }
 
     private void imcQueue(InterModEnqueueEvent event) {
@@ -132,7 +138,8 @@ public class MoreMekaModulesReopen implements IModModule {
                 MekaSuitMoreModules.HIGH_SPEED_COOLING_UNIT,
                 MekaSuitMoreModules.QUANTUM_RECONSTRUCTION_UNIT,
                 MekaSuitMoreModules.HYPER_ARMOR_UNIT,
-                MekaSuitMoreModules.KINETIC_STABILIZATION_UNIT);
+                MekaSuitMoreModules.KINETIC_STABILIZATION_UNIT,
+                MekaSuitMoreModules.PROJECT_CITADEL_UNIT);
         MekanismIMC.addMekaToolModules(
                 MekaSuitMoreModules.LOOTING_AMPLIFICATION_UNIT,
                 MekaSuitMoreModules.MEKA_TOOL_PERFORMANCE_AMPLIFICATION_UNIT,
@@ -154,6 +161,7 @@ public class MoreMekaModulesReopen implements IModModule {
         NeoForge.EVENT_BUS.register(new CounterattackHandler());
         NeoForge.EVENT_BUS.register(new ImpactWaveHandler());
         NeoForge.EVENT_BUS.register(new HyperArmorHandler());
+        NeoForge.EVENT_BUS.register(new ProjectCitadelHandler());
         NeoForge.EVENT_BUS.register(new StrangletExposureHandler());
         NeoForge.EVENT_BUS.register(new StrangletBiomeHandler());
         NeoForge.EVENT_BUS.register(new RadiationChamberInteractionHandler());

@@ -167,5 +167,10 @@
   "jei.moremekasuitmodules.radiation_chamber.failure_chance": "Encased Purified Obsidian Ingot: %s%%",
   "jei.moremekasuitmodules.radiation_chamber.clear_daylight_title": "Required conditions",
   "jei.moremekasuitmodules.radiation_chamber.clear_daylight_requirement": "Requires clear daylight for 90 uninterrupted seconds.",
-  "jei.moremekasuitmodules.radiation_chamber.interruption_resets": "Night or rain resets progress; fuel already consumed is not refunded."
+  "jei.moremekasuitmodules.radiation_chamber.interruption_resets": "Night or rain resets progress; fuel already consumed is not refunded.",
+  "item.moremekasuitmodules.module_project_citadel_unit": "Module: Project \"Citadel\"",
+  "description.moremekasuitmodules.project_citadel_unit": "A chest-only defensive mode combining Hyper Armor, Kinetic Stabilization and Health Regeneration. While active, it completely immobilizes the wearer, grants Resistance V, Absorption III, Regeneration III and complete knockback resistance. It consumes 10,000,000 MekaSuit energy per tick.",
+  "module.moremekasuitmodules.project_citadel_unit": "Module: Project \"Citadel\"",
+  "key.moremekasuitmodules.toggle_project_citadel": "Toggle Project \"Citadel\"",
+  "key.categories.moremekasuitmodules": "MoreMekaModulesReopen"
 }

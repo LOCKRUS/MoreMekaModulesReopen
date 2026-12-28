@@ -23,6 +23,8 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -43,6 +45,16 @@ public class ClientRegistration {
     public static void init(FMLClientSetupEvent event) {
         RadiationChamberBlockEntity.installClientTickHandler(RadiationChamberSoundController::tick);
         NeoForge.EVENT_BUS.register(new ClientTickHandler());
+    }
+
+    @SubscribeEvent
+    public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
+        ProjectCitadelKeyHandler.register(event);
+    }
+
+    @SubscribeEvent
+    public static void clientTick(ClientTickEvent.Post event) {
+        ProjectCitadelKeyHandler.tick(event);
     }
 
     @SubscribeEvent

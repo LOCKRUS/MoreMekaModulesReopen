@@ -1,6 +1,27 @@
 # Changelog
 
+## 1.6.8-fix1
+
+### Fixed
+
+- Increased Project Citadel's fixed energy cost to 10,000,000 MekaSuit energy per server tick.
+- Reworked Citadel movement locking to reject server movement, vehicle movement and player-input packets while preserving normal gravity, falling and world physics.
+- Blocked the player inventory screen without forcibly closing module configuration and other non-inventory GUI screens.
+- Kept Project Citadel independent from Mekanism's standard MekaSuit mode switching.
+- Added the missing item model for Project Citadel, preventing the purple-and-black missing-model cube.
+
+### Validation
+
+- `./gradlew clean test build` passes locally on Minecraft 1.21.1, NeoForge 21.1.200 and Java 21.
+- Antimatter Strike and its orb implementation remain unchanged.
+- This fix remains local and has not been committed or published to GitHub.
+
 ## 1.6.8
+
+### Added locally
+
+- Added the chest-only `Project Citadel` MekaSuit module. Its manually toggled defensive mode combines the project's Hyper Armor, Kinetic Stabilization and Health Regeneration effects, completely immobilizes the wearer, prevents lethal damage, blocks interaction and container access, and consumes 10,000,000 MekaSuit energy per server tick.
+- Added the shaped recipe, 16×16 item texture, English and Russian localization, configurable `V` key, server payload, cooldown handling, void-damage protection and the `/kill` safeguard. When an enabled original Mekanism Charge Distribution Unit has `charge_suit` enabled, all four MekaSuit armor energy containers are used; otherwise only the chestplate container is used.
 
 ### Fixed
 

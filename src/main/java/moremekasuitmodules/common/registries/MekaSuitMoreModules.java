@@ -19,6 +19,7 @@ import moremekasuitmodules.common.content.gear.mekanism.mekasuit.ModuleWallCling
 import moremekasuitmodules.common.content.gear.mekanism.mekasuit.ModuleImpactWaveUnit;
 import moremekasuitmodules.common.content.gear.mekanism.mekasuit.ModuleEntityDisplayBoxUnit;
 import moremekasuitmodules.common.content.gear.mekanism.mekasuit.ModuleHyperArmorUnit;
+import moremekasuitmodules.common.content.gear.mekanism.mekasuit.ModuleProjectCitadelUnit;
 
 public class MekaSuitMoreModules {
 
@@ -76,6 +77,10 @@ public class MekaSuitMoreModules {
             "hyper_armor_unit", ModuleHyperArmorUnit::new, () -> MekaSuitMoreModulesItem.MODULE_HYPER_ARMOR,
             builder -> builder.maxStackSize(1).disabledByDefault().handlesModeChange()
                     .addConfig(ModuleBooleanConfig.create(ModuleHyperArmorUnit.BREAK_BLOCKS_ON_COLLISION, true)));
+    // Project Citadel: chest-only composite defensive mode.
+    public static final ModuleRegistryObject<ModuleProjectCitadelUnit> PROJECT_CITADEL_UNIT = MODULES.register(
+            "project_citadel_unit", ModuleProjectCitadelUnit::new, () -> MekaSuitMoreModulesItem.MODULE_PROJECT_CITADEL,
+            builder -> builder.maxStackSize(1).disabledByDefault());
     // Multiplies the energy capacity of the MekaSuit or MekaTool containing it by ten.
     public static final ModuleRegistryObject<?> CAPACITY_AMPLIFICATION_UNIT = MODULES.registerMarker(
             "capacity_amplification_unit", () -> MekaSuitMoreModulesItem.MODULE_CAPACITY_AMPLIFICATION,

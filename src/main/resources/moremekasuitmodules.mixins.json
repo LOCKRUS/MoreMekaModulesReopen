@@ -13,6 +13,8 @@
     "minecraft.MixinItemUseAnimation",
     "minecraft.MixinItemAntimatterStrike",
     "minecraft.MixinDamageSource",
+    "minecraft.MixinLivingEntity",
+    "minecraft.MixinServerGamePacketListenerImpl",
     "minecraft.MixinServerPlayer",
     "minecraft.MixinLevel",
     "minecraft.MixinMob"
@@ -25,6 +27,7 @@
   },
   "client": [
     "minecraft.MixinLocalPlayer",
+    "minecraft.MixinMinecraft",
     "minecraft.MixinGuiGraphicsItemDecorations"
   ]
 }

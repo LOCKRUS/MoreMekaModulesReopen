@@ -35,6 +35,7 @@ public class MekaSuitMoreModulesItem {
     // Impact Wave Unit
     public static final ItemRegistryObject<ItemModule> MODULE_IMPACT_WAVE = ITEMS.registerModule(MekaSuitMoreModules.IMPACT_WAVE_UNIT, Rarity.EPIC);
     public static final ItemRegistryObject<ItemModule> MODULE_HYPER_ARMOR = ITEMS.registerModule(MekaSuitMoreModules.HYPER_ARMOR_UNIT, Rarity.EPIC);
+    public static final ItemRegistryObject<ItemModule> MODULE_PROJECT_CITADEL = ITEMS.registerModule(MekaSuitMoreModules.PROJECT_CITADEL_UNIT, Rarity.EPIC);
     // Capacity Amplification Unit
     public static final ItemRegistryObject<ItemModule> MODULE_CAPACITY_AMPLIFICATION = ITEMS.registerModule(MekaSuitMoreModules.CAPACITY_AMPLIFICATION_UNIT, Rarity.EPIC);
     // Chest-only kinetic stabilization module.
